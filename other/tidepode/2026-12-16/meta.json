@@ -1,0 +1,16 @@
+{
+  "team": "Other",
+  "kind": "individual",
+  "title": "Tidepode: Elemental damage review",
+  "summary": "Kith'ix, The Coiled Altar and Ula'tek on Mythic, kills of 1, 9 and 16 December 2026: Tidepode's 3 kills next to the 4 highest damage Elemental Shaman kills on each boss.",
+  "date": "2026-12-16",
+  "player": "Tidepode",
+  "class": "Shaman",
+  "spec": "Elemental",
+  "role": "damage",
+  "bosses": [
+    "Kith'ix",
+    "The Coiled Altar",
+    "Ula'tek"
+  ]
+}
