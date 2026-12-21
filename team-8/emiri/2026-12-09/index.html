@@ -260,6 +260,47 @@ th.wt2{min-width:150px}
 .links ul{list-style:none;padding:0;margin:.3em 0}
 footer{color:var(--ink2);font-size:13px;margin-top:12px}
 @media print{.top,.filters,.pager,.theme,#tip{display:none!important}.page{display:block!important;break-before:page}body{background:#fff}}
+details.sec{margin:16px 0}
+details.sec>summary{position:relative;cursor:pointer;list-style:none;min-height:44px;padding:16px 92px 16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary b{display:block;font-size:18px;font-weight:700;line-height:1.3;margin-bottom:2px}
+details.sec>summary small{font-size:16px}
+details.sec>summary::after{content:"Show";position:absolute;right:20px;top:17px;font-size:14px;color:var(--ink2);text-decoration:underline}
+details.sec[open]>summary::after{content:"Hide"}
+#tocb{margin-left:auto}
+#tocb+.theme{margin-left:0}
+.toc{position:absolute;top:100%;box-sizing:border-box;display:flex;flex-direction:column;font-size:13px;line-height:1.35}
+#tocb[hidden],.toc[hidden]{display:none}
+.toc ol{list-style:none;margin:0;padding:0;position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.toc li{margin:0}
+.toc-h{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--ink2)}
+.toc-x{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;background:none;border:1px solid transparent;border-radius:6px;color:var(--ink2);cursor:pointer}
+.toc-x:hover{color:var(--ink);border-color:var(--border)}
+.toc-i{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.toc-a{display:block;width:100%;box-sizing:border-box;background:none;border:0;border-left:2px solid transparent;padding:7px 12px 7px 14px;font:inherit;color:var(--ink2);cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.toc-a.l2{padding-left:26px}
+.toc-a:hover{color:var(--ink)}
+.toc-a[aria-current="true"]{color:var(--ink);font-weight:600;border-left-color:var(--you)}
+html.toc-dock main,html.toc-dock .top-in{margin-left:max(200px,calc(50% - 520px));margin-right:auto}
+html.toc-dock.toc-shut main,html.toc-dock.toc-shut .top-in{margin-left:auto}
+html.toc-dock #tocb{display:none}
+html.toc-dock #tocb+.theme{margin-left:auto}
+html.toc-dock .toc{top:100%;left:0;width:clamp(200px,calc(50% - 520px),260px);height:var(--toc-h,auto);background:var(--surface);border-right:1px solid var(--border)}
+html.toc-dock .toc::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--surface)}
+html.toc-dock .toc-h{position:absolute;left:0;bottom:100%;box-sizing:border-box;height:var(--toc-top,auto);padding:10px 8px 0 10px;align-items:flex-start;pointer-events:none}
+html.toc-dock .toc-h .toc-x{pointer-events:auto}
+html.toc-dock .toc-h span{line-height:28px}
+html.toc-dock .toc ol{margin-top:-44px;padding:6px 0 12px}
+html.toc-dock.toc-shut .toc{width:auto;height:auto;background:none;border:0}
+html.toc-dock.toc-shut .toc::before{display:none}
+html.toc-dock.toc-shut .toc-h span{display:none}
+@media print{html.toc-dock main{margin-left:auto}}
+html:not(.toc-dock) .toc{right:max(8px,calc(50% - 500px));margin-top:6px;width:min(300px,calc(100% - 16px));background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.14);padding:6px 0}
+html:not(.toc-dock) .toc:not(.open){display:none}
+html:not(.toc-dock) .toc-h{display:none}
+html:not(.toc-dock) .toc-a{font-size:14px;padding:12px 14px 12px 12px}
+html:not(.toc-dock) .toc-a.l2{padding-left:26px}
+circle.ring.f-ctx{stroke:var(--ctx)}
 </style>
 <style>
 .site-nav{background:var(--surface);border-bottom:1px solid var(--border);font-size:13px;line-height:1.4}
@@ -272,6 +313,8 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
 @media (max-width:480px){.site-nav li[aria-current]{display:none}}
 @media (max-width:720px){.site-nav ol{padding:5px 14px}}
 @media print{.site-nav{display:none}}
+html.toc-dock .site-nav ol{margin-left:max(200px,calc(50% - 520px));margin-right:auto}
+html.toc-dock.toc-shut .site-nav ol{margin-left:auto}
 </style>
 </head>
 <body style="overflow:visible">
@@ -279,20 +322,24 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
 <header class="top">
   <div class="top-in">
     <div class="brand"><span class="cc">Emiri</span>: Mistweaver healing review <small>Mythic, 9 Dec 2026</small></div>
+    <button class="theme" id="tocb" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Light / dark</button>
     <nav id="nav" aria-label="Sections">
       <a href="#overview" data-go="overview">Overview</a>
-      <a href="#rotation" data-go="rotation">Rotation</a>
       <a href="#activity" data-go="activity">Activity</a>
+      <a href="#rotation" data-go="rotation">Rotation</a>
       <a href="#build" data-go="build">Gear and talents</a>
-      <a href="#mana" data-go="mana">Mana Tea</a>
-      <a href="#survival" data-go="survival">Survival</a>
       <a href="#cooldowns" data-go="cooldowns">Cooldowns</a>
+      <a href="#survival" data-go="survival">Survival</a>
       <a href="#healing" data-go="healing">Healing breakdown</a>
       <a href="#raid" data-go="raid">Raid overhealing</a>
       <a href="#logs" data-go="logs">Logs and method</a>
     </nav>
   </div>
+  <aside class="toc" id="toc" aria-label="Contents of this page">
+    <div class="toc-h"><button class="toc-x" id="toch" type="button" aria-expanded="true" aria-controls="tocl" aria-label="Hide the contents" title="Hide the contents"><svg class="toc-i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2"/><path d="M6.25 3v10"/></svg></button><span>Contents</span></div>
+    <ol id="tocl"></ol>
+  </aside>
 </header>
 
 <main id="main">
@@ -340,7 +387,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     <div class="plan-r"><span class="n">4</span>
       <div data-l="What you did">Started drinking Mana Tea at 16-17 stacks on average and lost 44-47 stacks a kill at the 20 stack cap.</div>
       <div data-l="What to do instead" class="do">Drink at 10-12 stacks, in 1 s sips. Never sit at 20 stacks.</div>
-      <div data-l="Expected result">Under 10 stacks lost a kill (top 4: 0-10). That is about 1 extra mana bar a kill to spend on healing. <a href="#mana" data-go="mana">Mana Tea →</a></div></div>
+      <div data-l="Expected result">Under 10 stacks lost a kill (top 4: 0-10). That is about 1 extra mana bar a kill to spend on healing. <a href="#rotation" data-go="rotation">Rotation →</a></div></div>
     <div class="plan-r"><span class="n">5</span>
       <div data-l="What you did">Had Haste 1,257-1,306 and Mastery 896-1,004. The top 4 have Haste 1,542-1,769, and 7 of the 8 top logs have 101-221 Mastery.</div>
       <div data-l="What to do instead" class="do">When 2 items are close in item level, take the item with Haste and without Mastery. Put Silvermoon's Alacrity on both rings.</div>
@@ -370,68 +417,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
 
   <p class="note">The top 4 are the 4 highest healing Mistweaver kills in the US and EU top 50 on each boss. No Mistweaver received Power Infusion on these 10 kills. 4 healers share the same damage, so part of the difference is another healer healing it first. Raid damage and overhealing are compared on <a href="#raid" data-go="raid">Raid overhealing</a>. Healer counts, comps and Innervates for every log are on <a href="#logs" data-go="logs">Logs and method</a>.</p>
 
-  <div class="pager"><span></span><a href="#rotation" data-go="rotation">Rotation →</a></div>
-</section>
-
-<!-- ================= ROTATION ================= -->
-<section class="page" data-page="rotation" hidden>
-  <h2>Rotation</h2>
-
-  <p class="lede">You cast Vivify right after 16-19% of your Rushing Wind Kicks. The top 4 cast it right after 38-61% of theirs. Every kick makes your next Vivify instant, and the next kick overwrites 50-53% of your instant Vivifies. You kick 12 times a minute and the top 4 13-18.</p>
-
-  <div class="card" data-kind="try">
-    <h3>What to change</h3>
-    <ol>
-      <li>Press Vivify right after each Rushing Wind Kick, unless someone needs an emergency heal.</li>
-      <li>Use Rushing Wind Kick as soon as it is ready. Each kick adds 4 s to every Renewing Mist and Enveloping Mist and puts out a 6 s Renewing Mist.</li>
-      <li>Watch a top log next to yours for 1 minute of the same phase. Links are on <a href="#logs" data-go="logs">Logs and method</a>.</li>
-    </ol>
-  </div>
-
-  <div class="filters" data-bossfilter></div>
-
-  <figure data-chart="rotation">
-    <figcaption><b>Rushing Wind Kick and Vivify</b><span>Each row has its own scale. Hover or tap a row for each of the top 4.</span></figcaption>
-    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top 4 median</span></div>
-    <div class="plot"></div>
-  </figure>
-
-  <div class="card">
-    <h3>What the logs show</h3>
-    <ul>
-      <li>After a Rushing Wind Kick, your next cast is most often Renewing Mist, Enveloping Mist or another kick. For the top 4 it is most often Vivify. When another kick comes before a Vivify, it overwrites the instant Vivify.</li>
-      <li>You also hard cast Vivify less between other spells: 25 times on Coiled Altar and 32 on Ula'tek, against 30-111.</li>
-      <li>Your Thunder Focus Tea use matches the top 4.</li>
-    </ul>
-  </div>
-
-  <figure data-chart="seqlane">
-    <figcaption><b>Example: 22 s of casts, you and a top log</b><span data-cap></span></figcaption>
-    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top log</span><span><b class="mk ok">✓</b>Instant Vivify used before the next kick</span><span><b class="mk gap">◆</b>Instant Vivify overwritten by the next kick</span></div>
-    <div class="scroll"><div class="plot"></div></div>
-  </figure>
-
-  <figure data-chart="coverage">
-    <figcaption><b>Renewing Mists and Enveloping Mists out</b><span>Each row has its own scale. Hover or tap a row for each of the top 4.</span></figcaption>
-    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top 4 median</span></div>
-    <div class="plot"></div>
-  </figure>
-
-  <div class="card">
-    <h3>Why fewer Renewing Mists are out</h3>
-    <ul>
-      <li>You cast Renewing Mist only 1-2 times a minute less than the top 4, but have 4-5 fewer out.</li>
-      <li>2 things cause that: 2-4 fewer Rushing Wind Kicks a minute, and Dancing Mists, which all 8 top logs run (see <a href="#build" data-go="build">Gear and talents</a>). The logs cannot show how much comes from each.</li>
-      <li>Fewer Renewing Mists out is why each Vivify heals for less. Vivify also heals every player who has your Renewing Mist.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>Guides</h3>
-    <p class="src"><a href="https://www.method.gg/guides/mistweaver-monk/playstyle-and-rotation" target="_blank" rel="noopener">Method, playstyle and rotation</a> · <a href="https://www.wowhead.com/guide/classes/monk/mistweaver/rotation-cooldowns-pve-healer" target="_blank" rel="noopener">Wowhead, rotation and cooldowns</a> · <a href="https://maxroll.gg/wow/class-guides/mistweaver-monk-raid-guide" target="_blank" rel="noopener">Maxroll, raid guide</a>: "use your Rushing Wind Kick on cooldown".</p>
-  </div>
-
-  <div class="pager"><a href="#overview" data-go="overview">← Overview</a><a href="#activity" data-go="activity">Activity →</a></div>
+  <div class="pager"><span></span><a href="#activity" data-go="activity">Activity →</a></div>
 </section>
 
 <!-- ================= ACTIVITY ================= -->
@@ -530,10 +516,107 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     <p class="src"><a href="https://maxroll.gg/wow/class-guides/mistweaver-monk-raid-guide" target="_blank" rel="noopener">Maxroll, raid guide</a>.</p>
   </div>
 
-  <div class="pager"><a href="#rotation" data-go="rotation">← Rotation</a><a href="#build" data-go="build">Gear and talents →</a></div>
+  <div class="pager"><a href="#overview" data-go="overview">← Overview</a><a href="#rotation" data-go="rotation">Rotation →</a></div>
 </section>
 
-<!-- ================= BUILD ================= -->
+<!-- ================= ROTATION ================= -->
+<section class="page" data-page="rotation" hidden>
+  <h2>Rotation</h2>
+
+  <p class="lede">You cast Vivify right after 16-19% of your Rushing Wind Kicks. The top 4 cast it right after 38-61% of theirs. Every kick makes your next Vivify instant, and the next kick overwrites 50-53% of your instant Vivifies. You kick 12 times a minute and the top 4 13-18. You start drinking Mana Tea at 16-17 stacks on average and lose 44-47 stacks a kill at the 20 stack cap. The top 4 lose 0-10.</p>
+
+  <div class="card" data-kind="try">
+    <h3>What to change</h3>
+    <ol>
+      <li>Press Vivify right after each Rushing Wind Kick, unless someone needs an emergency heal.</li>
+      <li>Use Rushing Wind Kick as soon as it is ready. Each kick adds 4 s to every Renewing Mist and Enveloping Mist and puts out a 6 s Renewing Mist.</li>
+      <li>Drink at 10-12 stacks, in 1 s sips. Fit them between casts.</li>
+      <li>Never sit at 20 stacks. At the cap, the mana you spend earns no new stacks.</li>
+      <li>Spend more mana in the first 2 minutes of Ula'tek.</li>
+      <li>Watch a top log next to yours for 1 minute of the same phase. Links are on <a href="#logs" data-go="logs">Logs and method</a>.</li>
+    </ol>
+  </div>
+
+  <div class="filters" data-bossfilter></div>
+
+  <figure data-chart="rotation">
+    <figcaption><b>Rushing Wind Kick and Vivify</b><span>Each row has its own scale. Hover or tap a row for each of the top 4.</span></figcaption>
+    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top 4 median</span></div>
+    <div class="plot"></div>
+  </figure>
+
+  <div class="card">
+    <h3>What the logs show</h3>
+    <ul>
+      <li>After a Rushing Wind Kick, your next cast is most often Renewing Mist, Enveloping Mist or another kick. For the top 4 it is most often Vivify. When another kick comes before a Vivify, it overwrites the instant Vivify.</li>
+      <li>You also hard cast Vivify less between other spells: 25 times on Coiled Altar and 32 on Ula'tek, against 30-111.</li>
+      <li>Your Thunder Focus Tea use matches the top 4.</li>
+    </ul>
+  </div>
+
+  <figure data-chart="seqlane">
+    <figcaption><b>Example: 22 s of casts, you and a top log</b><span data-cap></span></figcaption>
+    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top log</span><span><b class="mk ok">✓</b>Instant Vivify used before the next kick</span><span><b class="mk gap">◆</b>Instant Vivify overwritten by the next kick</span></div>
+    <div class="scroll"><div class="plot"></div></div>
+  </figure>
+
+  <figure data-chart="coverage">
+    <figcaption><b>Renewing Mists and Enveloping Mists out</b><span>Each row has its own scale. Hover or tap a row for each of the top 4.</span></figcaption>
+    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top 4 median</span></div>
+    <div class="plot"></div>
+  </figure>
+
+  <div class="card">
+    <h3>Why fewer Renewing Mists are out</h3>
+    <ul>
+      <li>You cast Renewing Mist only 1-2 times a minute less than the top 4, but have 4-5 fewer out.</li>
+      <li>2 things cause that: 2-4 fewer Rushing Wind Kicks a minute, and Dancing Mists, which all 8 top logs run (see <a href="#build" data-go="build">Gear and talents</a>). The logs cannot show how much comes from each.</li>
+      <li>Fewer Renewing Mists out is why each Vivify heals for less. Vivify also heals every player who has your Renewing Mist.</li>
+    </ul>
+  </div>
+
+  <details class="sec" open>
+    <summary><b>Mana Tea</b><small>Mana Tea gives you back 30-39% of your mana bar a minute, against a top 4 median of 64%. With more mana back, each of the top 4 spends 47-62% more mana a minute than you.</small></summary>
+
+    <figure data-chart="mana">
+      <figcaption><b>Mana back, stacks and drinks</b><span>Each row has its own scale. Hover or tap a row for each of the top 4.</span></figcaption>
+      <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top 4 median</span></div>
+      <div class="plot"></div>
+    </figure>
+
+    <figure data-chart="manacurve">
+      <figcaption><b>Mana through the kill</b><span>Percent of your mana bar, read at the marked times. Phase lines are your kill's.</span></figcaption>
+      <div class="legend"><span><i class="ln k-you"></i>You</span><span><i class="ln k-ctx"></i>Each of the top 4</span></div>
+      <div class="plot"></div>
+    </figure>
+
+    <div class="card">
+      <h3>What the logs show</h3>
+      <ul>
+        <li>You lost 47 Mana Tea stacks at the 20 stack cap on Coiled Altar and 44 on Ula'tek. That is about 1 full mana bar a kill.</li>
+        <li>You start a drink at 16-17 stacks on average, against 5-15 (top 4 median 11-12).</li>
+        <li>You drink for 2.2-2.3 s on average, against about 1 s. The top 4 often drink 2 times in a row.</li>
+        <li data-boss="ca">Your mana is at 42% by 1:00 and your first drink is at 1:23 (both Phase 1), already at 20 stacks.</li>
+        <li data-boss="ca">7 of your first 14 drinks start at the cap.</li>
+        <li data-boss="ula">You are at 82-97% of your mana bar through 2:00 (Phase 1), while your healing is 60% of the top 4 median.</li>
+        <li data-boss="ula">You used no mana potion on the Ula'tek kill.</li>
+        <li data-boss="ula">Innervate: you received 1, at 4:30 (Phase 2). 3 of the top 4 logs received 1 or 2, and the 1 that received none healed the most. The list is on <a href="#logs" data-go="logs">Logs and method</a>.</li>
+        <li data-boss="ca">Innervate: you received none. 2 of the top 4 logs received 2 or 3, and the 2 that received none healed as much. The list is on <a href="#logs" data-go="logs">Logs and method</a>.</li>
+        <li>Mana back per stack (2.2-2.3% against 3.0%) is a talent difference, Energizing Brew. See <a href="#build" data-go="build">Gear and talents</a>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="card">
+    <h3>Guides</h3>
+    <p class="src"><a href="https://www.method.gg/guides/mistweaver-monk/playstyle-and-rotation" target="_blank" rel="noopener">Method, playstyle and rotation</a> · <a href="https://www.wowhead.com/guide/classes/monk/mistweaver/rotation-cooldowns-pve-healer" target="_blank" rel="noopener">Wowhead, rotation and cooldowns</a> · <a href="https://maxroll.gg/wow/class-guides/mistweaver-monk-raid-guide" target="_blank" rel="noopener">Maxroll, raid guide</a>: "use your Rushing Wind Kick on cooldown".</p>
+    <p class="src"><a href="https://www.method.gg/guides/mistweaver-monk/playstyle-and-rotation" target="_blank" rel="noopener">Method, playstyle and rotation</a>: "Make sure to use Mana Tea whenever there's time for it" · <a href="https://www.wowhead.com/guide/classes/monk/mistweaver/rotation-cooldowns-pve-healer" target="_blank" rel="noopener">Wowhead, rotation and cooldowns</a>. The 10-12 stack number comes from the 8 top logs, not from a guide.</p>
+  </div>
+
+  <div class="pager"><a href="#activity" data-go="activity">← Activity</a><a href="#build" data-go="build">Gear and talents →</a></div>
+</section>
+
+<!-- ================= GEAR AND TALENTS ================= -->
 <section class="page" data-page="build" hidden>
   <h2>Gear and talents</h2>
 
@@ -543,7 +626,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     <h3>What to change</h3>
     <ol>
       <li>Take Dancing Mists in place of Vital Expenditure.</li>
-      <li>Take Energizing Brew in place of Lifecycles. Mana Tea then channels 50% faster, which makes the short sips on <a href="#mana" data-go="mana">Mana Tea</a> easier.</li>
+      <li>Take Energizing Brew in place of Lifecycles. Mana Tea then channels 50% faster, which makes the short sips on <a href="#rotation" data-go="rotation">Rotation</a> easier.</li>
       <li>When 2 items are close in item level, take the item with Haste and without Mastery.</li>
       <li>Put Silvermoon's Alacrity on both rings. That is 58 Haste.</li>
     </ol>
@@ -598,7 +681,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     </table></div>
     <ul>
       <li>Gems are a small part, about 25 Haste, and need no change.</li>
-      <li>You have 4 sockets and all 4 are filled. 6 of the 8 top logs have 3 more sockets, on head, waist and wrist. A colored gem is 16 Haste at most, so those 3 extra sockets are 48 Haste at most.</li>
+      <li>You have 4 sockets and all 4 are filled.</li>
     </ul>
   </div>
 
@@ -620,123 +703,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     <p class="src">On Wowhead: <a href="https://www.wowhead.com/item=244015" target="_blank" rel="noopener">Silvermoon's Alacrity</a> · <a href="https://www.wowhead.com/spell=388701" target="_blank" rel="noopener">Dancing Mists</a> · <a href="https://www.wowhead.com/spell=422031" target="_blank" rel="noopener">Energizing Brew</a>. The talent swaps come from what all 8 top logs run, not from a guide.</p>
   </div>
 
-  <div class="pager"><a href="#activity" data-go="activity">← Activity</a><a href="#mana" data-go="mana">Mana Tea →</a></div>
-</section>
-
-<!-- ================= MANA ================= -->
-<section class="page" data-page="mana" hidden>
-  <h2>Mana Tea</h2>
-
-  <p class="lede">You start drinking Mana Tea at 16-17 stacks on average and lose 44-47 stacks a kill at the 20 stack cap. The top 4 lose 0-10. Mana Tea gives you back 30-39% of your mana bar a minute, against a top 4 median of 64%. With more mana back, each of the top 4 spends 47-62% more mana a minute than you.</p>
-
-  <div class="card" data-kind="try">
-    <h3>What to change</h3>
-    <ol>
-      <li>Drink at 10-12 stacks, in 1 s sips. Fit them between casts.</li>
-      <li>Never sit at 20 stacks. At the cap, the mana you spend earns no new stacks.</li>
-      <li>Spend more mana in the first 2 minutes of Ula'tek.</li>
-    </ol>
-  </div>
-
-  <div class="filters" data-bossfilter></div>
-
-  <figure data-chart="mana">
-    <figcaption><b>Mana back, stacks and drinks</b><span>Each row has its own scale. Hover or tap a row for each of the top 4.</span></figcaption>
-    <div class="legend"><span><i class="sw k-you"></i>You</span><span><i class="sw k-ctx"></i>Top 4 median</span></div>
-    <div class="plot"></div>
-  </figure>
-
-  <figure data-chart="manacurve">
-    <figcaption><b>Mana through the kill</b><span>Percent of your mana bar, read at the marked times. Phase lines are your kill's.</span></figcaption>
-    <div class="legend"><span><i class="ln k-you"></i>You</span><span><i class="ln k-ctx"></i>Each of the top 4</span></div>
-    <div class="plot"></div>
-  </figure>
-
-  <div class="card">
-    <h3>What the logs show</h3>
-    <ul>
-      <li>You lost 47 Mana Tea stacks at the 20 stack cap on Coiled Altar and 44 on Ula'tek. That is about 1 full mana bar a kill.</li>
-      <li>You start a drink at 16-17 stacks on average, against 5-15 (top 4 median 11-12).</li>
-      <li>You drink for 2.2-2.3 s on average, against about 1 s. The top 4 often drink 2 times in a row.</li>
-      <li data-boss="ca">Your mana is at 42% by 1:00 and your first drink is at 1:23 (both Phase 1), already at 20 stacks.</li>
-      <li data-boss="ca">7 of your first 14 drinks start at the cap.</li>
-      <li data-boss="ula">You are at 82-97% of your mana bar through 2:00 (Phase 1), while your healing is 60% of the top 4 median.</li>
-      <li data-boss="ula">You used no mana potion on the Ula'tek kill.</li>
-      <li data-boss="ula">Innervate: you received 1, at 4:30 (Phase 2). 3 of the top 4 logs received 1 or 2, and the 1 that received none healed the most. The list is on <a href="#logs" data-go="logs">Logs and method</a>.</li>
-      <li data-boss="ca">Innervate: you received none. 2 of the top 4 logs received 2 or 3, and the 2 that received none healed as much. The list is on <a href="#logs" data-go="logs">Logs and method</a>.</li>
-      <li>Mana back per stack (2.2-2.3% against 3.0%) is a talent difference, Energizing Brew. See <a href="#build" data-go="build">Gear and talents</a>.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>Guides</h3>
-    <p class="src"><a href="https://www.method.gg/guides/mistweaver-monk/playstyle-and-rotation" target="_blank" rel="noopener">Method, playstyle and rotation</a>: "Make sure to use Mana Tea whenever there's time for it" · <a href="https://www.wowhead.com/guide/classes/monk/mistweaver/rotation-cooldowns-pve-healer" target="_blank" rel="noopener">Wowhead, rotation and cooldowns</a>. The 10-12 stack number comes from the 8 top logs, not from a guide.</p>
-  </div>
-
-  <div class="pager"><a href="#build" data-go="build">← Gear and talents</a><a href="#survival" data-go="survival">Survival →</a></div>
-</section>
-
-<!-- ================= SURVIVAL ================= -->
-<section class="page" data-page="survival" hidden>
-  <h2>Survival</h2>
-
-  <p class="lede">You were among the first 3 deaths on 8 of the 20 Ula'tek wipes, mostly to Caustic Waves in Phase 1. Fortifying Brew was available on 5 of the 8, and no Healthstone was used in 30 pulls. You died 1 time on the 2 kills, 1 s before Ula'tek died.</p>
-
-  <div class="card" data-kind="try">
-    <h3>What to change</h3>
-    <ol>
-      <li>Avoid the Caustic Waves at 2:01-2:17 and 2:39-2:44 (both Phase 1).</li>
-      <li>Use your Healthstone.</li>
-    </ol>
-  </div>
-
-  <figure data-chart="deaths">
-    <figcaption><b>Ula'tek wipes: your early deaths</b><span>An early death is a wipe where you were among the first 3 deaths. Each ✕ mark is 1 early death, placed at the time you died. Shaded bands mark when Caustic Waves hit you most often.</span></figcaption>
-    <div class="legend"><span><b class="mk bad">✕</b>Early death</span><span><i class="hz2"></i>Most wave hits on you</span><span><i class="dash"></i>Your usual Fortifying Brew</span></div>
-    <div class="plot"></div>
-  </figure>
-
-  <div class="card">
-    <h3>The 8 early deaths</h3>
-    <div class="scroll"><table id="deathtable"></table></div>
-  </div>
-
-  <div class="card">
-    <h3>What the logs show</h3>
-    <ul>
-      <li>Caustic Waves hit you in Phase 1 on 13 of the 21 Ula'tek pulls. Each direct hit is 400-519k, about 50% of your health.</li>
-      <li>The hits come in 3 windows, all in Phase 1: around 1:13, at 2:01-2:17 and at 2:39-2:44. Those are the end of the 1st set of waves, the 2nd set of waves just before the 2nd Coils at 2:14, and the 1st Rage.</li>
-      <li>Of those 13 pulls, 6 are deaths in the table above. Each time a wave landed within seconds of more damage: another wave, Coils, a Rage tick, Rattler Slam or Fester Burst.</li>
-      <li>On 6 more pulls you took a wave and lived through it, so 1 wave alone did not kill you.</li>
-      <li>On pull 27 a wave at 2:10 and Coils at 2:15 (both Phase 1) killed you as the raid wiped. You were the 6th death of that pull, so it is not in the table.</li>
-      <li>Coils (0:40 and 0:43, then 2:14 and 2:17, all in Phase 1) is a raid soak, and the raid note assigns you to the 2nd of each pair. That damage is expected. The wave next to it is the avoidable part.</li>
-      <li>Fester Burst hit you on 4 of 21 pulls and is part of 2 deaths. It hits players more than 10 yards from the Wretch.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>Healthstone</h3>
-    <ul>
-      <li>Healthstone: not used on any of the 30 pulls. Health potion: used on 14. On pulls 33 and 39 you died slowly enough to use a Healthstone.</li>
-    </ul>
-  </div>
-
-  <div class="card" data-kind="ask">
-    <h3>Fortifying Brew timing</h3>
-    <p>You use Fortifying Brew at 3:32-3:37 (Phase 2) on 9 of the 10 pulls that lasted that long. It was available and unused on 5 of the 8 deaths above. On pull 35 you used it at 2:14 (Phase 1), lived through Phase 1 and Phase 2, and had it available again at 5:43 (Intermission).</p>
-    <p>The cost: used at 2:14 (Phase 1), it is still on cooldown for the Blight Vein wave at 3:27-3:40 (Phase 2). Would using it earlier work for you?</p>
-  </div>
-
-  <div class="card">
-    <h3>Your death on the Ula'tek kill</h3>
-    <ul>
-      <li>On the Ula'tek kill you died at 9:48 (Phase 3), 1 s before the boss died.</li>
-      <li>You were in the Bite soak at 9:31 and took Volatile Purge (506k) from it, then a Rage tick at 9:44, a wave at 9:46 and another Rage tick at 9:48 (all Phase 3).</li>
-      <li>The raid note assigns that soak to 4 other players, and all 4 were in it. Staying out of it avoids the Purge.</li>
-    </ul>
-  </div>
-
-  <div class="pager"><a href="#mana" data-go="mana">← Mana Tea</a><a href="#cooldowns" data-go="cooldowns">Cooldowns →</a></div>
+  <div class="pager"><a href="#rotation" data-go="rotation">← Rotation</a><a href="#cooldowns" data-go="cooldowns">Cooldowns →</a></div>
 </section>
 
 <!-- ================= COOLDOWNS ================= -->
@@ -942,7 +909,70 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     </ul>
   </div>
 
-  <div class="pager"><a href="#survival" data-go="survival">← Survival</a><a href="#healing" data-go="healing">Healing breakdown →</a></div>
+  <div class="pager"><a href="#build" data-go="build">← Gear and talents</a><a href="#survival" data-go="survival">Survival →</a></div>
+</section>
+
+<!-- ================= SURVIVAL ================= -->
+<section class="page" data-page="survival" hidden>
+  <h2>Survival</h2>
+
+  <p class="lede">You were among the first 3 deaths on 8 of the 20 Ula'tek wipes, mostly to Caustic Waves in Phase 1. Fortifying Brew was available on 5 of the 8, and no Healthstone was used in 30 pulls. You died 1 time on the 2 kills, 1 s before Ula'tek died.</p>
+
+  <div class="card" data-kind="try">
+    <h3>What to change</h3>
+    <ol>
+      <li>Avoid the Caustic Waves at 2:01-2:17 and 2:39-2:44 (both Phase 1).</li>
+      <li>Use your Healthstone.</li>
+    </ol>
+  </div>
+
+  <figure data-chart="deaths">
+    <figcaption><b>Ula'tek wipes: your early deaths</b><span>An early death is a wipe where you were among the first 3 deaths. Each ✕ mark is 1 early death, placed at the time you died. Shaded bands mark when Caustic Waves hit you most often.</span></figcaption>
+    <div class="legend"><span><b class="mk bad">✕</b>Early death</span><span><i class="hz2"></i>Most wave hits on you</span><span><i class="dash"></i>Your usual Fortifying Brew</span></div>
+    <div class="plot"></div>
+  </figure>
+
+  <div class="card">
+    <h3>The 8 early deaths</h3>
+    <div class="scroll"><table id="deathtable"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>What the logs show</h3>
+    <ul>
+      <li>Caustic Waves hit you in Phase 1 on 13 of the 21 Ula'tek pulls. Each direct hit is 400-519k, about 50% of your health.</li>
+      <li>The hits come in 3 windows, all in Phase 1: around 1:13, at 2:01-2:17 and at 2:39-2:44. Those are the end of the 1st set of waves, the 2nd set of waves just before the 2nd Coils at 2:14, and the 1st Rage.</li>
+      <li>Of those 13 pulls, 6 are deaths in the table above. Each time a wave landed within seconds of more damage: another wave, Coils, a Rage tick, Rattler Slam or Fester Burst.</li>
+      <li>On 6 more pulls you took a wave and lived through it, so 1 wave alone did not kill you.</li>
+      <li>On pull 27 a wave at 2:10 and Coils at 2:15 (both Phase 1) killed you as the raid wiped. You were the 6th death of that pull, so it is not in the table.</li>
+      <li>Coils (0:40 and 0:43, then 2:14 and 2:17, all in Phase 1) is a raid soak, and the raid note assigns you to the 2nd of each pair. That damage is expected. The wave next to it is the avoidable part.</li>
+      <li>Fester Burst hit you on 4 of 21 pulls and is part of 2 deaths. It hits players more than 10 yards from the Wretch.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Healthstone</h3>
+    <ul>
+      <li>Healthstone: not used on any of the 30 pulls. Health potion: used on 14. On pulls 33 and 39 you died slowly enough to use a Healthstone.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-kind="ask">
+    <h3>Fortifying Brew timing</h3>
+    <p>You use Fortifying Brew at 3:32-3:37 (Phase 2) on 9 of the 10 pulls that lasted that long. It was available and unused on 5 of the 8 deaths above. On pull 35 you used it at 2:14 (Phase 1), lived through Phase 1 and Phase 2, and had it available again at 5:43 (Intermission).</p>
+    <p>The cost: used at 2:14 (Phase 1), it is still on cooldown for the Blight Vein wave at 3:27-3:40 (Phase 2). Would using it earlier work for you?</p>
+  </div>
+
+  <div class="card">
+    <h3>Your death on the Ula'tek kill</h3>
+    <ul>
+      <li>On the Ula'tek kill you died at 9:48 (Phase 3), 1 s before the boss died.</li>
+      <li>You were in the Bite soak at 9:31 and took Volatile Purge (506k) from it, then a Rage tick at 9:44, a wave at 9:46 and another Rage tick at 9:48 (all Phase 3).</li>
+      <li>The raid note assigns that soak to 4 other players, and all 4 were in it. Staying out of it avoids the Purge.</li>
+    </ul>
+  </div>
+
+  <div class="pager"><a href="#cooldowns" data-go="cooldowns">← Cooldowns</a><a href="#healing" data-go="healing">Healing breakdown →</a></div>
 </section>
 
 <!-- ================= HEALING ================= -->
@@ -953,7 +983,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
 
   <div class="card" data-kind="try">
     <h3>What to change</h3>
-    <p>The changes for these numbers are on <a href="#rotation" data-go="rotation">Rotation</a>, <a href="#activity" data-go="activity">Activity</a>, <a href="#build" data-go="build">Gear and talents</a> and <a href="#mana" data-go="mana">Mana Tea</a>.</p>
+    <p>The changes for these numbers are on <a href="#activity" data-go="activity">Activity</a>, <a href="#rotation" data-go="rotation">Rotation</a> and <a href="#build" data-go="build">Gear and talents</a>.</p>
   </div>
 
   <div class="card">
@@ -1057,7 +1087,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     <ul>
       <li>You are behind by a similar amount in every phase. In each phase you healed 54-70% of the top 4 median, on both bosses. No single damage window accounts for the difference.</li>
       <li data-boss="ula">Closest to the top 4: the Blight Vein wave at 3:27 (Phase 2), at 90% of the top 4 median, with your Yu'lon out.</li>
-      <li data-boss="ula">Furthest behind: the Intermission and Phase 3, when your mana is low. Acidic Expulsion (Phase 3) is the lowest window. See <a href="#mana" data-go="mana">Mana Tea</a>.</li>
+      <li data-boss="ula">Furthest behind: the Intermission and Phase 3, when your mana is low. Acidic Expulsion (Phase 3) is the lowest window. See <a href="#rotation" data-go="rotation">Rotation</a>.</li>
       <li data-boss="ca">Closest to the top 4: Phase 1 and Phase 2, 353k and 346k against a top 4 median of 532k and 528k.</li>
       <li data-boss="ca">Furthest behind: the Intermission, 283k against 456-593k. The raid note has you soaking a ghost 5 s into it.</li>
     </ul>
@@ -1089,7 +1119,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
     <p class="note">The comparison by phase, damage casts by healers and when the overhealing happens are on <a href="#raid" data-go="raid">Raid overhealing</a>.</p>
   </div>
 
-  <div class="pager"><a href="#cooldowns" data-go="cooldowns">← Cooldowns</a><a href="#raid" data-go="raid">Raid overhealing →</a></div>
+  <div class="pager"><a href="#survival" data-go="survival">← Survival</a><a href="#raid" data-go="raid">Raid overhealing →</a></div>
 </section>
 
 <!-- ================= RAID ================= -->
@@ -1261,29 +1291,22 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
       <li>The top 4 are the 4 highest healing Mistweaver kills in the US and EU top 50 on each boss. All 8 are Mythic kills on the same Conduit of the Celestials, Rushing Wind Kick and Yu'lon setup. The kills are dated 10 November - 11 December 2026.</li>
       <li>Every number is counted from the casts, buffs, mana and heals in each log, in the same way for your log and theirs.</li>
     </ul>
-    <h4>Rotation</h4>
-    <ul>
-      <li>An instant Vivify counts as overwritten when the next Rushing Wind Kick comes before a Vivify is cast.</li>
-      <li>Renewing Mists out is the number of your Renewing Mists on the raid, averaged over the kill.</li>
-      <li>The cast examples show every cast in that stretch of the kill. The top log shown is the log whose 1st Yu'lon was closest in time to yours.</li>
-    </ul>
     <h4>Activity</h4>
     <ul>
       <li>Time with no cast is the gap between 2 casts, not counting the cast time, channel or global cooldown of the 1st cast.</li>
       <li>Movement comes from your position in the combat log, which is recorded about 10 times a second. A second counts as moving when you covered 3 yards or more in it.</li>
       <li>Time from an instant cast to your next cast leaves out pauses over 3 s.</li>
     </ul>
+    <h4>Rotation</h4>
+    <ul>
+      <li>An instant Vivify counts as overwritten when the next Rushing Wind Kick comes before a Vivify is cast.</li>
+      <li>Renewing Mists out is the number of your Renewing Mists on the raid, averaged over the kill.</li>
+      <li>The cast examples show every cast in that stretch of the kill. The top log shown is the log whose 1st Yu'lon was closest in time to yours.</li>
+      <li>Mana back from Mana Tea is the mana that Mana Tea gave you in the log, as a share of your mana bar. Mana spent is the mana cost of every cast, as a share of your mana bar.</li>
+    </ul>
     <h4>Gear and talents</h4>
     <ul>
       <li>Stats, gems, enchants, items and talents come from the snapshot the combat log takes of each player at the pull. Yours was the same on all 9 Coiled Altar pulls and on 18 of the 21 Ula'tek pulls.</li>
-    </ul>
-    <h4>Mana Tea</h4>
-    <ul>
-      <li>Mana back from Mana Tea is the mana that Mana Tea gave you in the log, as a share of your mana bar. Mana spent is the mana cost of every cast, as a share of your mana bar.</li>
-    </ul>
-    <h4>Survival</h4>
-    <ul>
-      <li>The raid notes for both bosses were read for your soak and position assignments.</li>
     </ul>
     <h4>Cooldowns</h4>
     <ul>
@@ -1294,6 +1317,10 @@ footer{color:var(--ink2);font-size:13px;margin-top:12px}
       <li>Coiled Altar times after Phase 1 are counted from each pull's own phase change. Phase 2 is the exception: its times are counted from the boss's first Phase 2 cast, which is where the plan's timer starts. That cast comes 8 s after the phase change in the log.</li>
       <li>An assigned cast is not counted when the plan puts it less than 1 cooldown after the previous assigned cast of the same spell on that pull. The spell cannot be ready in time.</li>
       <li>Your overhealing in a cooldown is counted on all your healing in the 25 s of a Yu'lon. For Celestial Conduit and Revival it is counted on the cooldown's own healing, in the 8 s after a Celestial Conduit cast or the 4 s after a Revival cast. Raid damage, compared with the kill average, covers the 25 s of Yu'lon or the 10 s from the cast.</li>
+    </ul>
+    <h4>Survival</h4>
+    <ul>
+      <li>The raid notes for both bosses were read for your soak and position assignments.</li>
     </ul>
     <h4>Healing breakdown</h4>
     <ul>
@@ -1808,7 +1835,7 @@ function render(){
   $$("[data-boss]",sec).forEach(e=>e.hidden=e.dataset.boss!==boss);
   $$("[data-bossfilter] button",sec).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.b===boss)));
   $$("figure[data-chart]",sec).forEach(f=>CH[f.dataset.chart](f,DATA[boss]));
-  nb($("#main")); cues();
+  nb($("#main")); cues(); toc();
 }
 function go(h, push){
   let [p, bk] = String(h).split(":"); if(bk && DATA[bk]) boss=bk;
@@ -1850,7 +1877,66 @@ $("#theme").addEventListener("click",()=>{ const r=document.documentElement, dar
 })();
 (function(){ const nav=document.querySelector("#nav"); const cue=()=>{ nav.classList.toggle("more-l", nav.scrollLeft>4); nav.classList.toggle("more-r", nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4); }; nav.addEventListener("scroll",cue,{passive:true}); window.addEventListener("resize",cue); window.addEventListener("hashchange",()=>setTimeout(cue,0)); document.addEventListener("click",()=>setTimeout(cue,0)); setTimeout(cue,0); })();
 document.addEventListener("scroll",e=>{ const t=e.target; if(t.classList&&t.classList.contains("scroll")) cueOf(t); },{capture:true,passive:true});
-window.addEventListener("resize",cues); document.addEventListener("toggle",cues,true);
+window.addEventListener("resize",cues); document.addEventListener("toggle",cues,true); document.addEventListener("toggle",e=>{ const d=e.target; if(d.classList&&d.classList.contains("sec")&&d.open) render(); },true);
+/* ---------------- contents: the blocks of the open page, by heading. From 1240 px up it is a sidebar down the left edge, 1 frame with the header, and the page keeps its width;
+   under that it opens from the header button, over the page. render() builds it, so it follows the page, the boss and a fold that opens ---------------- */
+const TOC = {el:$("#toc"), list:$("#tocl"), hb:$("#tocb"), pb:$("#toch"), items:[], shut:false, DOCK:1240, READ:"What the logs show"};
+try{ TOC.shut = localStorage.getItem("toc")==="shut"; }catch(e){}
+const tocScale = () => { const de=document.documentElement; return (de.offsetWidth ? de.getBoundingClientRect().width/de.offsetWidth : 1)||1; };
+const tocDocked = () => document.documentElement.classList.contains("toc-dock");
+function tocState(){
+  const say = TOC.shut ? "Show the contents" : "Hide the contents";
+  document.documentElement.classList.toggle("toc-shut", TOC.shut);   // with the sidebar hidden the page sits in the middle of the window
+  TOC.pb.setAttribute("aria-expanded", String(!TOC.shut)); TOC.pb.setAttribute("aria-label", say); TOC.pb.title = say;
+  TOC.list.hidden = tocDocked() && TOC.shut;
+  TOC.hb.setAttribute("aria-expanded", String(TOC.el.classList.contains("open")));
+}
+function tocSpy(){
+  if(!TOC.items.length) return;
+  const de=document.documentElement, line=$(".top").getBoundingClientRect().height+24*tocScale(); let k=0;   // the header is stuck to the top of the window, so its height is where it ends
+  TOC.items.forEach((it,i)=>{ if(it.el.getBoundingClientRect().top<=line) k=i; });
+  if(window.scrollY>0 && window.innerHeight+window.scrollY>=de.getBoundingClientRect().height-2) k=TOC.items.length-1;   // the end of the page: its last block
+  TOC.items.forEach((it,i)=>{ if(i===k) it.b.setAttribute("aria-current","true"); else it.b.removeAttribute("aria-current"); });
+  const b=TOC.items[k].b, l=TOC.list;   // keep the marked entry in view when the list itself scrolls
+  if(b.offsetTop<l.scrollTop) l.scrollTop=b.offsetTop; else if(b.offsetTop+b.offsetHeight>l.scrollTop+l.clientHeight) l.scrollTop=b.offsetTop+b.offsetHeight-l.clientHeight;
+}
+function tocGo(it){
+  if(it.fold && !it.fold.open) it.fold.open=true;
+  const y = it===TOC.items[0] ? 0 : it.el.getBoundingClientRect().top+window.scrollY-$(".top").getBoundingClientRect().height-12*tocScale();
+  TOC.el.classList.remove("open"); tocState();
+  window.scrollTo({top:Math.max(0,y),left:0,behavior:"instant"}); tocSpy();
+}
+function toc(){
+  const de=document.documentElement, sec=$('.page[data-page="'+page+'"]'); if(!sec) return;
+  const dock = de.offsetWidth>=TOC.DOCK;
+  if(tocDocked()!==dock){ de.classList.toggle("toc-dock",dock); TOC.el.classList.remove("open"); }
+  const out=[], add=(el,text,lv,fold)=>{ text=text.replace(/\s+/g," ").replace(/^[^\p{L}\p{N}]+/u,"").trim(); if(text) out.push({el,text,lv,fold}); };
+  let prev=null;
+  for(const el of sec.children){
+    if(el.hidden) continue;
+    if(el.matches("h1,h2")){ const a=$$("#nav a").find(q=>q.dataset.go===page); add(el, !out.length && a ? a.textContent : el.textContent, 1, null); }
+    else if(el.matches("figure")){ const b=$("figcaption b",el); if(b) add(el, b.textContent, 1, null); }
+    else if(el.matches("details.sec")){ const b=$(":scope > summary b",el); if(b) add(el, b.textContent, 1, el); }
+    else if(el.matches(".card")){ const h=$(":scope > h3",el);
+      // the bullets under a chart belong to the chart: they are not listed apart from it
+      if(h && !(prev && prev.matches("figure") && h.textContent.trim()===TOC.READ)){ add(el, h.textContent, 1, null); $$(":scope > h4",el).forEach(q=>{ if(!q.hidden) add(q, q.textContent, 2, null); }); } }
+    prev=el; }
+  TOC.list.replaceChildren();
+  TOC.items = out.map(it=>{ const b=H("button",{type:"button",class:"toc-a"+(it.lv>1?" l2":""),text:it.text}, H("li",{},TOC.list)); it.b=b; b.addEventListener("click",()=>tocGo(it)); return it; });
+  TOC.el.hidden = TOC.hb.hidden = out.length<2;
+  tocState();
+  // the sidebar's panel runs from the header's rule, which it covers in its own column, to the foot of the window, and its head sits in the header,
+  // as tall as the header above its rule; the list that opens from the header button is as tall as the window lets it be
+  const s=tocScale(), top=$(".top"), room=window.innerHeight/s-top.offsetHeight;
+  TOC.el.style.setProperty("--toc-h", (Math.ceil(window.innerHeight/s-top.clientHeight)+1)+"px"); TOC.el.style.setProperty("--toc-top", top.clientHeight+"px");
+  TOC.list.style.maxHeight = dock ? "" : Math.max(120,Math.floor(room-34))+"px";
+  tocSpy();
+}
+TOC.pb.addEventListener("click",()=>{ TOC.shut=!TOC.shut; try{ localStorage.setItem("toc", TOC.shut?"shut":"open"); }catch(e){} tocState(); tocSpy(); });
+TOC.hb.addEventListener("click",()=>{ TOC.el.classList.toggle("open"); tocState(); tocSpy(); });
+document.addEventListener("click",e=>{ if(TOC.el.classList.contains("open") && !(e.target.closest && e.target.closest("#toc,#tocb"))){ TOC.el.classList.remove("open"); tocState(); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && TOC.el.classList.contains("open")){ TOC.el.classList.remove("open"); tocState(); TOC.hb.focus(); } });
+{ let tick=0; window.addEventListener("scroll",()=>{ if(!tick) tick=requestAnimationFrame(()=>{ tick=0; tocSpy(); }); },{passive:true}); }
 go(location.hash.slice(1)||"overview",false);
 document.querySelectorAll("table.stack").forEach(t=>{ if(t.closest("details")) return; const n=[...t.rows].filter(r=>r.querySelector("td")).length; if(n<8) return; const d=H("details",{class:"tbl fold"}); d.open=document.querySelector("main").clientWidth>720; H("summary",{text:"All "+n+" rows"},d); t.parentNode.insertBefore(d,t); d.appendChild(t); }); cues();
 /* ---------------- column widths: with a mouse, drag the edge between 2 column headings. A dblclick on the edge puts the widths back.
