@@ -1,0 +1,15 @@
+{
+  "team": "Team 8",
+  "kind": "individual",
+  "title": "Emiri: Mistweaver healing review",
+  "summary": "The Coiled Altar and Ula'tek on Mythic, raid night of 16 December 2026: Emiri's 2 kills next to the 4 highest healing Mistweaver kills on each boss.",
+  "date": "2026-12-16",
+  "player": "Emiri",
+  "class": "Monk",
+  "spec": "Mistweaver",
+  "role": "healer",
+  "bosses": [
+    "The Coiled Altar",
+    "Ula'tek"
+  ]
+}
